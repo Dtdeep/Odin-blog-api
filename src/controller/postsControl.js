@@ -46,7 +46,7 @@ export const deletePost = async (req, res) => {
 
 export const getPost = async (req, res) => {
   const postId = req.params.postid;
-  const post = await postQuery.getPostById(postId);
+  const post = await postQuery.findPostById(postId);
   console.log("get this nig", postId);
   if (post) {
     res.status(201).json({ success: true, post });

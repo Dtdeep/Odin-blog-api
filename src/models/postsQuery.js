@@ -36,7 +36,7 @@ export const deletePostById = async (postid) => {
   return deletedPost;
 };
 
-export const getPostById = async (postid) => {
+export const findPostById = async (postid) => {
   const specificPost = await prisma.post.findUnique({
     where: { post_id: postid },
   });
