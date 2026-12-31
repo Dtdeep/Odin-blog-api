@@ -10,8 +10,12 @@ app.use(passport.initialize());
 
 configurePassport(passport);
 app.use("/", index.session);
+app.use("/posts", index.posts);
 
 app.use((error, req, res, next) => {
+  if (error.code === "P2025") {
+    return res.status(404).json({ success: false, message: "Not found" });
+  }
   if (error) {
     res.status(500).json({
       success: false,

@@ -47,29 +47,55 @@ export const validateUser = [
     next();
   },
 ];
-export const postLogin = async (req, res) => {
-  const { email, password } = req.body;
-  const user = await userQuery.findUserByEmail(email);
-  if (!user) {
-    res.status(401).json({ success: false, message: "could not find user" });
-  }
-  const isValid = await bcrypt.compare(password, user.phashword);
-  if (isValid) {
-    const tokenObject = utils.issueJWT(user);
-    res.status(200).json({
-      success: true,
-      user: user,
-      token: tokenObject.token,
-      expiresIn: tokenObject.expires,
-    });
-  } else {
-    res.status(401).json({
-      success: false,
-      msg: "You entered the wrong username or password",
-    });
-  }
-  console.log(email, password);
-};
+
+export const validateLogin = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Invalid email")
+    .bail()
+    .toLowerCase(),
+
+  body("password").notEmpty().withMessage("Password is required"),
+
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ success: false, errors: errors.array() });
+    }
+    next();
+  },
+];
+
+export const postLogin = [
+  validateLogin,
+  async (req, res) => {
+    const { email, password } = matchedData(req);
+    const user = await userQuery.findByEmail(email);
+    if (!user) {
+      res.status(401).json({ success: false, message: "could not find user" });
+    }
+    const isValid = await bcrypt.compare(password, user.phashword);
+    if (isValid) {
+      const tokenObject = utils.issueJWT(user);
+      res.status(200).json({
+        success: true,
+        user: user,
+        token: tokenObject.token,
+        expiresIn: tokenObject.expires,
+      });
+    } else {
+      res.status(401).json({
+        success: false,
+        msg: "You entered the wrong username or password",
+      });
+    }
+    console.log(email, password);
+  },
+];
 
 export const postSignUp = [
   validateUser,

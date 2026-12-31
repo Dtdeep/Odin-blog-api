@@ -1,3 +1,3 @@
 import session from "./sessionRoute.js";
-
-export default { session };
+import posts from "./postsRoute.js";
+export default { session, posts };
