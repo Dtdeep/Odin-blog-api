@@ -121,9 +121,27 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 });
 
 exports.Prisma.UserScalarFieldEnum = {
-  id: 'id',
+  user_id: 'user_id',
+  display_name: 'display_name',
   email: 'email',
   phashword: 'phashword'
+};
+
+exports.Prisma.PostScalarFieldEnum = {
+  post_id: 'post_id',
+  post_title: 'post_title',
+  post_content: 'post_content',
+  is_published: 'is_published',
+  time_created: 'time_created',
+  author_id: 'author_id'
+};
+
+exports.Prisma.CommentScalarFieldEnum = {
+  comment_id: 'comment_id',
+  time_created: 'time_created',
+  comment_content: 'comment_content',
+  author_id: 'author_id',
+  post_id: 'post_id'
 };
 
 exports.Prisma.SortOrder = {
@@ -138,7 +156,9 @@ exports.Prisma.QueryMode = {
 
 
 exports.Prisma.ModelName = {
-  User: 'User'
+  User: 'User',
+  Post: 'Post',
+  Comment: 'Comment'
 };
 
 /**

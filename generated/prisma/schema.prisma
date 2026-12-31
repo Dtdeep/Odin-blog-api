@@ -13,7 +13,33 @@ datasource db {
 }
 
 model User {
-  id        Int    @id @default(autoincrement())
-  email     String @unique
-  phashword String @db.VarChar(256)
+  user_id      Int       @id @default(autoincrement())
+  display_name String    @unique @db.VarChar(256)
+  email        String    @unique
+  phashword    String    @db.VarChar(256)
+  posts        Post[]
+  comments     Comment[]
 }
+
+model Post {
+  post_id      Int       @id @default(autoincrement())
+  post_title   String    @db.VarChar(256)
+  post_content String    @db.VarChar(512)
+  is_published Boolean
+  time_created DateTime  @default(now())
+  author_id    Int
+  author       User      @relation(fields: [author_id], references: [user_id])
+  comments     Comment[]
+}
+
+model Comment {
+  comment_id      Int      @id @default(autoincrement())
+  time_created    DateTime @default(now())
+  comment_content String   @db.VarChar(256)
+  author          User     @relation(fields: [author_id], references: [user_id])
+  author_id       Int
+  post_id         Int
+  parent_post     Post     @relation(fields: [post_id], references: [post_id])
+}
+
+// Add new User fields, add two new models Post and Comment
