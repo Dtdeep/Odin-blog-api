@@ -13,7 +13,10 @@ export const createNewPost = async (userid, title, content, published) => {
 };
 
 export const getAllPosts = async () => {
-  const allPosts = await prisma.post.findMany();
+  const allPosts = await prisma.post.findMany({
+    include: { author: { select: { display_name: true } } },
+  });
+
   return allPosts;
 };
 
@@ -39,6 +42,7 @@ export const deletePostById = async (postid) => {
 export const findPostById = async (postid) => {
   const specificPost = await prisma.post.findUnique({
     where: { post_id: postid },
+    include: { author: { select: { display_name: true } } },
   });
   return specificPost;
 };
