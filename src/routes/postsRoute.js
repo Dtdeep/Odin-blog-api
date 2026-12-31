@@ -13,6 +13,7 @@ postsRoute
 
 postsRoute
   .route("/:postid")
+  .get(controller.getPost)
   .patch(controller.editPost)
   .delete(controller.deletePost);
 

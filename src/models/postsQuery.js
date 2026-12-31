@@ -19,7 +19,7 @@ export const getAllPosts = async () => {
 
 export const editPostById = async (postId, title, content, published) => {
   const editedPost = await prisma.post.update({
-    where: { post_id: Number(postId) },
+    where: { post_id: postId },
     data: {
       post_title: title,
       post_content: content,
@@ -31,7 +31,14 @@ export const editPostById = async (postId, title, content, published) => {
 
 export const deletePostById = async (postid) => {
   const deletedPost = await prisma.post.delete({
-    where: { post_id: Number(postid) },
+    where: { post_id: postid },
   });
   return deletedPost;
+};
+
+export const getPostById = async (postid) => {
+  const specificPost = await prisma.post.findUnique({
+    where: { post_id: postid },
+  });
+  return specificPost;
 };
