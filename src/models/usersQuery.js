@@ -7,22 +7,24 @@ export const findUserById = (id) => {
   return user;
 };
 
-export const createUser = (email, phashword) => {
+export const createUser = (email, phashword, display_name) => {
   const createdUser = prisma.user.create({
     data: {
       email,
       phashword,
+      display_name,
     },
   });
   return createdUser;
 };
 
-export const findUserByEmail = (email) => {
-  const user = prisma.user.findUnique({
-    where: {
-      email,
-    },
-  });
+export const findByEmail = (email) => {
+  const user = prisma.user.findUnique({ where: { email } });
 
+  return user;
+};
+
+export const findByDisplayName = (display_name) => {
+  const user = prisma.user.findUnique({ where: { display_name } });
   return user;
 };

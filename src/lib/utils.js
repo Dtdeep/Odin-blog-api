@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 
 export const issueJWT = (user) => {
-  const _id = user.id;
+  const _id = user.user_id;
   const expiresIn = "1d";
 
   const payload = {

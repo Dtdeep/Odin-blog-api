@@ -4,10 +4,6 @@ const session = Router();
 import passport from "passport";
 
 session.post("/login", controller.postLogin);
-session.post("/sign-up", controller.postSignUp);
-session.get(
-  "/protected",
-  passport.authenticate("jwt", { session: false }),
-  controller.getProtected,
-);
+session.post("/register", controller.postSignUp);
+
 export default session;
